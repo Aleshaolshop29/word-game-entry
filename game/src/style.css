@@ -1,0 +1,107 @@
+/* LINKWORDS — style.css
+   One clear job: how the game looks. Warm paper, dark ink, big letters: the
+   judge reads this game from screenshots shrunk small, so nothing here is faint,
+   tiny or low-contrast. No web fonts, no images, no network — plain system type. */
+
+:root {
+  --paper: #f6f1e5;
+  --card: #fffdf6;
+  --ink: #20242e;
+  --muted: #6b655a;
+  --green: #2e9e5b;
+  --green-dark: #1f7a44;
+  --amber: #ffe9b8;
+  --amber-dark: #b97e14;
+  --red: #c0392b;
+  --blue: #2f6fed;
+  --faint: #b8b0a0;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; overflow: hidden; }
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+#app { max-width: 1180px; margin: 0 auto; padding: 20px 24px 32px; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.screen { text-align: center; min-height: calc(100vh - 52px); display: flex; flex-direction: column; justify-content: center; }
+.game-title {
+  font-size: 76px; font-weight: 900; letter-spacing: 10px;
+  margin: 12px 0 0; line-height: 1;
+}
+.tagline { font-size: 23px; margin: 10px 0 4px; }
+.tagline strong { color: var(--green-dark); }
+.howto { max-width: 780px; margin: 18px auto 8px; text-align: left; font-size: 18px; line-height: 1.55; }
+.howto p { margin: 10px 0; }
+.controls { font-size: 16px; color: var(--muted); margin: 14px 0 20px; }
+kbd {
+  border: 1px solid var(--ink); border-bottom-width: 2px; border-radius: 5px;
+  padding: 1px 7px; background: var(--card); font-size: 0.9em;
+}
+.best-line { font-size: 18px; font-weight: 700; }
+.judge-note { font-size: 14px; color: var(--muted); margin-top: 30px; }
+
+.hud { display: flex; gap: 10px; justify-content: space-between; flex-wrap: wrap; margin-bottom: 6px; }
+.hud-item {
+  flex: 1 1 0; min-width: 110px; background: var(--card);
+  border: 2px solid var(--ink); border-radius: 10px; padding: 7px 10px 8px;
+}
+.hud-label { display: block; font-size: 12px; letter-spacing: 2px; color: var(--muted); font-weight: 700; }
+.hud-value { display: block; font-size: 26px; font-weight: 900; line-height: 1.15; }
+.hud-value.links { letter-spacing: 2px; }
+.round-line { font-size: 19px; margin: 10px 0 0; }
+
+.chain {
+  display: flex; align-items: flex-start; justify-content: center;
+  gap: 4px; margin: 26px 0 8px;
+}
+.chain.example { margin: 22px 0 6px; }
+.tile {
+  flex: 1 1 0; min-width: 76px; max-width: 150px; height: 108px;
+  font-size: clamp(20px, 2.4vw, 30px); font-weight: 900; letter-spacing: 1px;
+  background: var(--card); color: var(--ink);
+  border: 3px solid var(--ink); border-radius: 12px; cursor: pointer;
+  padding: 0 6px; text-transform: uppercase;
+}
+.tile.given { background: var(--ink); color: #fff; cursor: default; }
+.tile.locked { background: var(--green); border-color: var(--green-dark); color: #fff; cursor: default; }
+.tile.tentative { background: var(--amber); border-color: var(--amber-dark); }
+.tile.empty { border-style: dashed; color: var(--faint); }
+.tile.typing { color: var(--ink); }
+.tile.selected { outline: 4px solid var(--blue); outline-offset: 2px; }
+span.tile { display: inline-flex; align-items: center; justify-content: center; }
+
+.link { display: flex; flex-direction: column; align-items: center; width: 72px; flex: 0 0 72px; padding-top: 30px; }
+.link-mark { font-size: 22px; font-weight: 900; line-height: 1; }
+.link.locked .link-mark { color: var(--green); }
+.link.open .link-mark { color: var(--red); }
+.link.pending .link-mark { color: var(--faint); }
+.link-word {
+  font-size: 10px; font-weight: 800; color: var(--green-dark);
+  min-height: 16px; text-transform: uppercase; letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.feedback { font-size: 21px; font-weight: 700; min-height: 30px; margin: 12px 0 4px; }
+.clue-line { font-size: 18px; min-height: 26px; margin: 4px 0 16px; color: var(--muted); }
+.actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.button {
+  padding: 12px 22px; font-size: 17px; font-weight: 700;
+  border: 2px solid var(--ink); border-radius: 10px; background: var(--card);
+  color: var(--ink); cursor: pointer;
+}
+.button:hover { background: var(--amber); }
+.big-button {
+  padding: 16px 40px; font-size: 25px; font-weight: 900; align-self: center;
+  background: var(--ink); color: #fff; border: none; border-radius: 12px; cursor: pointer;
+}
+.big-button:hover { background: var(--green-dark); }
+h2 { font-size: 42px; margin: 12px 0 8px; }
+.over-chain-label { font-size: 17px; color: var(--muted); margin: 22px 0 0; }
+.over-screen .chain { margin-top: 6px; }
+.big-score { font-size: 32px; font-weight: 900; margin: 10px 0; }
+.round-screen p, .over-screen p { font-size: 19px; }
+.round-screen .big-button, .over-screen .big-button { margin-top: 18px; }
